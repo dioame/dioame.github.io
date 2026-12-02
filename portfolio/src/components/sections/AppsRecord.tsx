@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { appsRecord, featuredGame, featuredTool } from "@/lib/content";
 import { getGsap, prefersReducedMotion } from "@/lib/gsap";
+import YouTubeFacade from "@/components/YouTubeFacade";
 
 const categoryIcons = {
   code: Code2,
@@ -72,10 +73,8 @@ export default function AppsRecord() {
     return () => ctx.revert();
   }, []);
 
-  const marqueeNames = [...appsRecord.appNames, ...appsRecord.appNames];
-
   return (
-    <section id="apps" className="atmosphere noise py-24 sm:py-32">
+    <section id="apps" className="atmosphere py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5">
         <div className="reveal-up max-w-2xl">
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">
@@ -89,18 +88,11 @@ export default function AppsRecord() {
               <span>Verified and ready to explore.</span>
             </span>
           </h2>
-          <p className="mt-5 text-base leading-relaxed text-muted sm:text-lg">
-            Explore all {appsRecord.totalApps} published web and mobile applications—from
-            interactive games and government field tools to finance platforms, productivity products, and
-            browser-based utilities.
-          </p>
         </div>
 
         {/* Featured Showcase: Game Development */}
         <div className="reveal-scale relative mt-12 overflow-hidden rounded-[2rem] border border-brass/35 bg-[linear-gradient(150deg,#070a10_0%,#0c1420_45%,#150e24_100%)] text-white shadow-[0_44px_90px_-40px_rgba(0,0,0,0.85)] sm:rounded-[2.5rem]">
           <div className="pointer-events-none absolute inset-0 mesh-grid opacity-30" aria-hidden />
-          <div className="pointer-events-none absolute -right-20 -top-20 size-96 rounded-full bg-brass/15 blur-[120px]" aria-hidden />
-          <div className="pointer-events-none absolute -left-20 bottom-0 size-80 rounded-full bg-purple-600/15 blur-[110px]" aria-hidden />
 
           <div className="relative grid gap-8 p-6 sm:p-10 lg:grid-cols-12 lg:gap-10 lg:p-12 items-center">
             {/* Left Col: Info & CTAs */}
@@ -192,13 +184,10 @@ export default function AppsRecord() {
             {/* Right Col: Video Trailer */}
             <div className="lg:col-span-5">
               <div className="relative overflow-hidden rounded-2xl border border-brass/30 bg-black shadow-2xl">
-                <div className="aspect-video w-full">
-                  <iframe
-                    className="size-full"
-                    src={`https://www.youtube-nocookie.com/embed/${featuredGame.trailerVideoId}?rel=0&playsinline=1`}
+                <div className="relative aspect-video w-full">
+                  <YouTubeFacade
+                    videoId={featuredGame.trailerVideoId}
                     title="Heroes of Wami — Official Game Trailer"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
                   />
                 </div>
                 <div className="border-t border-white/10 bg-white/[0.04] p-3.5 flex items-center justify-between text-xs text-white/70">
@@ -224,7 +213,6 @@ export default function AppsRecord() {
         {/* Featured open-source tool: wam3dgen */}
         <div className="reveal-scale relative mt-10 overflow-hidden rounded-[2rem] border border-sky-400/25 bg-[linear-gradient(150deg,#06090f_0%,#0b1726_50%,#0a1f24_100%)] text-white shadow-[0_44px_90px_-40px_rgba(0,0,0,0.85)] sm:rounded-[2.5rem]">
           <div className="pointer-events-none absolute inset-0 mesh-grid opacity-30" aria-hidden />
-          <div className="pointer-events-none absolute -left-20 -top-20 size-96 rounded-full bg-sky-500/12 blur-[120px]" aria-hidden />
 
           <div className="relative grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-12 lg:gap-10 lg:p-12">
             <div className="lg:col-span-5 lg:order-2">
@@ -300,11 +288,6 @@ export default function AppsRecord() {
         <div className="reveal-scale relative mt-10 overflow-hidden rounded-[2rem] border border-white/10 bg-[linear-gradient(160deg,#0a2e2a_0%,#061614_55%,#0f3d38_100%)] text-white shadow-[0_44px_90px_-46px_rgba(4,19,18,0.75)] sm:rounded-[2.5rem]">
           <div
             className="pointer-events-none absolute inset-0 mesh-grid opacity-50"
-            aria-hidden
-          />
-          <div
-            className="pointer-events-none absolute -right-24 -top-28 size-96 rounded-full bg-brass/12 blur-[110px]"
-            data-parallax="-30"
             aria-hidden
           />
 
@@ -412,33 +395,6 @@ export default function AppsRecord() {
                   );
                 })}
               </div>
-            </div>
-          </div>
-
-          <div className="relative overflow-hidden border-t border-white/10 bg-[#04100f] py-4">
-            <div
-              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#04100f] to-transparent sm:w-28"
-              aria-hidden
-            />
-            <div
-              className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#04100f] to-transparent sm:w-28"
-              aria-hidden
-            />
-            <div className="marquee-track" data-marquee="46" aria-hidden>
-              {marqueeNames.map((name, i) => (
-                <span
-                  key={`${name}-${i}`}
-                  className="inline-flex items-center gap-6 sm:gap-8"
-                >
-                  <span className="whitespace-nowrap font-heading text-sm font-semibold tracking-tight text-white/55">
-                    {name}
-                  </span>
-                  <span
-                    className="inline-block size-1 shrink-0 rotate-45 bg-brass/60"
-                    aria-hidden
-                  />
-                </span>
-              ))}
             </div>
           </div>
         </div>

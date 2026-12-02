@@ -7,14 +7,9 @@ export default function Contact() {
     <section
       id="contact"
       data-theme="dark"
-      className="noise relative overflow-hidden bg-primary-deep py-24 text-white sm:py-32"
+      className="relative overflow-hidden bg-primary-deep py-24 text-white sm:py-32"
     >
       <div className="pointer-events-none absolute inset-0 mesh-grid opacity-40" aria-hidden />
-      <div
-        className="pointer-events-none absolute -left-20 bottom-0 size-96 rounded-full bg-primary-bright/20 blur-[120px]"
-        data-parallax="-40"
-        aria-hidden
-      />
 
       <div className="relative mx-auto max-w-7xl px-5">
         <div className="reveal-up max-w-2xl">

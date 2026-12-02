@@ -5,14 +5,9 @@ export default function Stack() {
     <section
       id="stack"
       data-theme="dark"
-      className="noise relative overflow-hidden bg-primary-deep py-24 text-white sm:py-32"
+      className="relative overflow-hidden bg-primary-deep py-24 text-white sm:py-32"
     >
       <div className="pointer-events-none absolute inset-0 mesh-grid opacity-50" aria-hidden />
-      <div
-        className="pointer-events-none absolute right-[-10%] top-10 size-[28rem] rounded-full bg-primary-bright/15 blur-[120px]"
-        data-parallax="60"
-        aria-hidden
-      />
 
       <div className="relative mx-auto max-w-7xl px-5">
         <div className="reveal-up flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">

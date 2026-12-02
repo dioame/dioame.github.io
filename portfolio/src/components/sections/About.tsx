@@ -3,11 +3,6 @@ import { aboutParagraphs, site } from "@/lib/content";
 export default function About() {
   return (
     <section id="about" className="relative overflow-hidden bg-surface py-24 sm:py-32">
-      <div
-        className="pointer-events-none absolute -left-24 top-1/4 size-80 rounded-full bg-primary/10 blur-[100px]"
-        data-parallax="70"
-        aria-hidden
-      />
       <div className="relative mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
         <div className="reveal-left">
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">

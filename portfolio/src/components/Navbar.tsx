@@ -31,8 +31,8 @@ export default function Navbar() {
         aria-label="Primary"
         className={`mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-2xl px-4 py-3 transition-all duration-300 sm:px-5 ${
           solid
-            ? "border border-primary/15 bg-surface/80 shadow-[0_20px_50px_-28px_rgba(4,19,18,0.4)] backdrop-blur-2xl"
-            : "border border-white/10 bg-white/5 shadow-[0_16px_40px_-28px_rgba(0,0,0,0.5)] backdrop-blur-xl"
+            ? "border border-primary/15 bg-surface/80 shadow-[0_20px_50px_-28px_rgba(4,19,18,0.4)] backdrop-blur-md"
+            : "border border-white/10 bg-white/5 shadow-[0_16px_40px_-28px_rgba(0,0,0,0.5)] backdrop-blur-md"
         }`}
       >
         <a
@@ -107,7 +107,7 @@ export default function Navbar() {
       {open ? (
         <div
           id="mobile-nav"
-          className="mx-auto mt-2 max-w-7xl rounded-2xl border border-primary/15 bg-surface/95 p-4 shadow-xl backdrop-blur-2xl xl:hidden"
+          className="mx-auto mt-2 max-w-7xl rounded-2xl border border-primary/15 bg-surface/95 p-4 shadow-xl backdrop-blur-md xl:hidden"
         >
           <ul className="flex flex-col gap-1">
             {navLinks.map((link) => (

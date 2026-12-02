@@ -18,20 +18,6 @@ export default function GsapInit() {
       return;
     }
 
-    const mm = gsap.matchMedia();
-
-    // Scroll progress bar
-    gsap.to(".scroll-progress", {
-      width: "100%",
-      ease: "none",
-      scrollTrigger: {
-        trigger: document.body,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 0.3,
-      },
-    });
-
     // Generic section fades
     gsap.utils.toArray<HTMLElement>(".section-reveal, .reveal-up").forEach((el) => {
       gsap.to(el, {
@@ -115,65 +101,6 @@ export default function GsapInit() {
         });
       });
 
-    // Parallax layers
-    gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
-      const depth = Number(el.dataset.parallax) || 40;
-      gsap.to(el, {
-        y: depth,
-        ease: "none",
-        scrollTrigger: {
-          trigger: el.closest("section") || el.parentElement || el,
-          start: "top bottom",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
-    });
-
-    // Rotating watermark
-    gsap.utils.toArray<HTMLElement>("[data-spin-slow]").forEach((el) => {
-      gsap.to(el, {
-        rotation: 360,
-        duration: 80,
-        ease: "none",
-        repeat: -1,
-      });
-    });
-
-    // Infinite marquees
-    gsap.utils.toArray<HTMLElement>("[data-marquee]").forEach((track) => {
-      const distance = track.scrollWidth / 2;
-      gsap.to(track, {
-        x: -distance,
-        duration: Number(track.dataset.marquee) || 28,
-        ease: "none",
-        repeat: -1,
-      });
-    });
-
-    // About sticky panel scrub
-    mm.add("(min-width: 1024px)", () => {
-      const about = document.querySelector<HTMLElement>("#about");
-      const panel = document.querySelector<HTMLElement>("#about-panel");
-      if (!about || !panel) return;
-
-      gsap.fromTo(
-        panel,
-        { y: 60, opacity: 0.4 },
-        {
-          y: -40,
-          opacity: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: about,
-            start: "top 70%",
-            end: "bottom 40%",
-            scrub: 1.2,
-          },
-        },
-      );
-    });
-
     // Dark section color shift for navbar cue
     const darkSections = gsap.utils.toArray<HTMLElement>("[data-theme='dark']");
     darkSections.forEach((section) => {
@@ -191,7 +118,6 @@ export default function GsapInit() {
     ScrollTrigger.refresh();
 
     return () => {
-      mm.revert();
       ScrollTrigger.getAll().forEach((t) => t.kill());
     };
   }, []);

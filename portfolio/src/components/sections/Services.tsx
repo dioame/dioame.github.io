@@ -9,7 +9,7 @@ const icons = {
 
 export default function Services() {
   return (
-    <section id="services" className="atmosphere noise py-24 sm:py-32">
+    <section id="services" className="atmosphere py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5">
         <div className="reveal-up max-w-2xl">
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">
@@ -24,8 +24,7 @@ export default function Services() {
             </span>
           </h2>
           <p className="mt-5 text-base leading-relaxed text-muted sm:text-lg">
-            Three ways I typically help—pick what fits your roadmap. You work
-            directly with me from discovery through handoff.
+            You work directly with me from discovery through handoff.
           </p>
         </div>
 

@@ -17,6 +17,19 @@ const TERMINAL_LINES = [
 export default function Hero() {
   const rootRef = useRef<HTMLElement>(null);
   const terminalRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  // Only decode the background video while the hero is on screen
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) video.play().catch(() => {});
+      else video.pause();
+    });
+    io.observe(video);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     const api = getGsap();
@@ -90,6 +103,7 @@ export default function Hero() {
       className="relative min-h-[100svh] overflow-hidden bg-black text-white"
     >
       <video
+        ref={videoRef}
         className="pointer-events-none absolute inset-0 size-full object-cover motion-reduce:hidden"
         autoPlay
         muted

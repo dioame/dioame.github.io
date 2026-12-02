@@ -102,11 +102,6 @@ export default function Experience() {
       id="experience"
       className="relative overflow-hidden bg-background py-24 sm:py-32"
     >
-      <div
-        className="pointer-events-none absolute -right-20 top-1/3 size-72 rounded-full bg-primary/8 blur-[100px]"
-        data-parallax="80"
-        aria-hidden
-      />
 
       <div className="relative mx-auto max-w-7xl px-5">
         <div className="reveal-up max-w-2xl">
