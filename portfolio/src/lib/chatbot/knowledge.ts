@@ -51,6 +51,7 @@ export const faqs: FaqItem[] = [
       "A strategic 5-lane card battler with 40 Named legends across 5 elemental affinities (Fire, Water, Earth, Air, Void).",
       "",
       "Play online (WebGL): https://wami-heroes.rendovations.com/",
+      "Google Play (Android): https://play.google.com/store/apps/details?id=com.rendovations.heroesofwami",
       "Watch trailer: https://www.youtube.com/watch?v=_4fZ-thdHJA",
     ].join("\n"),
   },

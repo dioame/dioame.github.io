@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import { ArrowUpRight, Columns3, Cpu, HeartPulse } from "lucide-react";
+import { ArrowUpRight, Columns3, Cpu, Gamepad2, HeartPulse } from "lucide-react";
 import { mobileApps } from "@/lib/content";
 import { getGsap, prefersReducedMotion } from "@/lib/gsap";
 
@@ -10,6 +10,7 @@ const appIcons = {
   columns: Columns3,
   chip: Cpu,
   heart: HeartPulse,
+  gamepad: Gamepad2,
 };
 
 export default function MobileApps() {

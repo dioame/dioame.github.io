@@ -388,13 +388,14 @@ export const featuredGame = {
   description:
     "Step into the sacred stone arena of Heroes of Wami. Command the Forty Named heroes across five elemental affinities in a tactical 5-lane card battler with rich combat synergies, interactive card mechanics, and instant cross-platform play.",
   gameUrl: "https://wami-heroes.rendovations.com/",
+  playStoreUrl: "https://play.google.com/store/apps/details?id=com.rendovations.heroesofwami",
   trailerVideoId: "_4fZ-thdHJA",
   trailerUrl: "https://www.youtube.com/watch?v=_4fZ-thdHJA",
   highlights: [
     { label: "Tactical Combat", value: "5 Lane System" },
     { label: "Elements", value: "Fire · Water · Earth · Air · Void" },
     { label: "Roster", value: "40 Named Legends" },
-    { label: "Platform", value: "Instant WebGL & Android Beta" },
+    { label: "Platform", value: "Web (WebGL) & Google Play" },
   ],
   tags: [
     "WebGL",
@@ -559,11 +560,19 @@ export const appsRecord = {
 
 export const mobileApps = [
   {
+    title: "Heroes of Wami",
+    desc: "Tactical elemental card battler — 40 heroes, 5 elements, 5 lanes. Also playable on the web.",
+    href: "https://play.google.com/store/apps/details?id=com.rendovations.heroesofwami",
+    featured: false,
+    image: null as string | null,
+    icon: "gamepad" as const,
+  },
+  {
     title: "DSWD WorkSPACE",
     desc: "My Space, tasks, kanban boards & project discussions via secure Caraga Connect MFA.",
     href: "https://play.google.com/store/apps/details?id=gov.dswdcaraga.dswdworkspace&hl=en",
     featured: true,
-    image: null as string | null,
+    image: null,
     icon: "columns" as const,
   },
   {

@@ -105,7 +105,7 @@ export default function AppsRecord() {
                   </span>
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
                     <span className="size-1.5 animate-pulse rounded-full bg-emerald-400" />
-                    Playable in Browser
+                    Web &amp; Google Play
                   </span>
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-400/30 bg-purple-400/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-purple-300">
                     Tactical Card Battler
@@ -169,13 +169,13 @@ export default function AppsRecord() {
                   <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </a>
                 <a
-                  href={featuredGame.trailerUrl}
+                  href={featuredGame.playStoreUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-4 text-sm font-semibold text-white transition-colors duration-200 hover:border-white/40 hover:bg-white/10 cursor-pointer focus-ring"
                 >
                   <Play className="size-4 fill-white text-white" />
-                  Watch Trailer
+                  Get it on Google Play
                   <ArrowUpRight className="size-4 text-white/60" />
                 </a>
               </div>
