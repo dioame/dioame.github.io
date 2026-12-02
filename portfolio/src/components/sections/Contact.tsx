@@ -67,6 +67,14 @@ export default function Contact() {
                 GitHub — github.com/dioame
               </a>
               <a
+                href={site.codingPage}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium transition-colors hover:text-brass cursor-pointer focus-ring rounded"
+              >
+                Facebook Page — {site.codingPageName} (coding)
+              </a>
+              <a
                 href={site.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"

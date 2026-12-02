@@ -16,6 +16,8 @@ export const site = {
   github: "https://github.com/dioame",
   linkedin: "https://www.linkedin.com/in/dioame",
   facebook: "https://web.facebook.com/dioame.rendon/",
+  codingPage: "https://www.facebook.com/profile.php?id=61589425705325",
+  codingPageName: "wammycoder",
   promptHighlight:
     "I use AI-assisted tools daily for software delivery, prompt-led exploration, and visual storytelling—without compromising production standards.",
 };

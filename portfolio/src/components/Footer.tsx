@@ -74,6 +74,16 @@ export default function Footer() {
             </li>
             <li>
               <a
+                href={site.codingPage}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-white cursor-pointer"
+              >
+                Facebook · {site.codingPageName}
+              </a>
+            </li>
+            <li>
+              <a
                 href={site.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"

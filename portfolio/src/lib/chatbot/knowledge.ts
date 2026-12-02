@@ -168,6 +168,7 @@ export const faqs: FaqItem[] = [
       "(Please message first before calling.)",
       "",
       `GitHub: ${site.github}`,
+      `Facebook coding page (${site.codingPageName}): ${site.codingPage}`,
       `LinkedIn: ${site.linkedin}`,
       "",
       "Typical reply within one business day.",
