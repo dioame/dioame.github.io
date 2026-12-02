@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import {
   ArrowUpRight,
   BadgeCheck,
+  Box,
   Code2,
   Gamepad2,
   Gauge,
@@ -16,7 +17,7 @@ import {
   Wallet,
   Wrench,
 } from "lucide-react";
-import { appsRecord, featuredGame } from "@/lib/content";
+import { appsRecord, featuredGame, featuredTool } from "@/lib/content";
 import { getGsap, prefersReducedMotion } from "@/lib/gsap";
 
 const categoryIcons = {
@@ -216,6 +217,81 @@ export default function AppsRecord() {
                   </a>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Featured open-source tool: wam3dgen */}
+        <div className="reveal-scale relative mt-10 overflow-hidden rounded-[2rem] border border-sky-400/25 bg-[linear-gradient(150deg,#06090f_0%,#0b1726_50%,#0a1f24_100%)] text-white shadow-[0_44px_90px_-40px_rgba(0,0,0,0.85)] sm:rounded-[2.5rem]">
+          <div className="pointer-events-none absolute inset-0 mesh-grid opacity-30" aria-hidden />
+          <div className="pointer-events-none absolute -left-20 -top-20 size-96 rounded-full bg-sky-500/12 blur-[120px]" aria-hidden />
+
+          <div className="relative grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-12 lg:gap-10 lg:p-12">
+            <div className="lg:col-span-5 lg:order-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-400/40 bg-sky-400/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-sky-300">
+                  <Box className="size-3.5" aria-hidden />
+                  {featuredTool.badge}
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
+                  Free · Runs Locally
+                </span>
+              </div>
+
+              <h3 className="mt-5 font-heading text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                {featuredTool.title}
+              </h3>
+              <p className="mt-2 font-heading text-lg font-medium text-sky-300/90">
+                {featuredTool.subtitle}
+              </p>
+              <p className="mt-4 text-base leading-relaxed text-white/75">
+                {featuredTool.description}
+              </p>
+
+              <div className="mt-6 grid grid-cols-2 gap-2.5">
+                {featuredTool.highlights.map((h) => (
+                  <div key={h.label} className="rounded-xl border border-white/10 bg-white/[0.04] p-3">
+                    <div className="text-[10px] font-medium uppercase tracking-wider text-white/45">{h.label}</div>
+                    <div className="mt-1 font-heading text-xs font-semibold text-white/90 sm:text-sm">{h.value}</div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-5 flex flex-wrap gap-1.5">
+                {featuredTool.tags.map((tag) => (
+                  <span key={tag} className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 font-mono text-[11px] text-white/60">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              <a
+                href={featuredTool.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group mt-8 inline-flex items-center gap-2.5 rounded-full bg-sky-300 px-7 py-4 text-sm font-bold text-[#06090f] transition-colors duration-200 hover:bg-white cursor-pointer focus-ring"
+              >
+                <Code2 className="size-4" aria-hidden />
+                View on GitHub
+                <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </a>
+            </div>
+
+            <div className="grid gap-3 lg:col-span-7 lg:order-1">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={featuredTool.image}
+                alt={featuredTool.imageAlt}
+                loading="lazy"
+                className="w-full rounded-2xl border border-white/10 bg-black object-cover"
+              />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={featuredTool.secondaryImage}
+                alt={featuredTool.secondaryImageAlt}
+                loading="lazy"
+                className="w-full rounded-2xl border border-white/10 bg-black object-cover"
+              />
             </div>
           </div>
         </div>

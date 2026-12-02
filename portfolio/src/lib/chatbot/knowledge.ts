@@ -55,6 +55,30 @@ export const faqs: FaqItem[] = [
     ].join("\n"),
   },
   {
+    id: "wam3dgen",
+    question: "What is wam3dgen?",
+    keywords: [
+      "wam3dgen",
+      "3d",
+      "3d model",
+      "image to 3d",
+      "unity",
+      "blender",
+      "rigging",
+      "3d generator",
+    ],
+    answer: [
+      "wam3dgen — open-source 2D image → 3D tool:",
+      "",
+      "Turns a single 2D image into a rigged, animated, Unity-ready 3D character or prop, 100% locally and for free on a 4 GB laptop GPU.",
+      "• 20k-face game mesh with 2048 px albedo + normal map",
+      "• FBX + GLB exports, Unity-ready (metres, Y-up)",
+      "• Auto skeleton + Idle / Walk / Run / Sprint / Attack animations",
+      "",
+      "GitHub: https://github.com/dioame/wam3dgen",
+    ].join("\n"),
+  },
+  {
     id: "who",
     question: "Who is Dioame?",
     keywords: [

@@ -403,11 +403,37 @@ export const featuredGame = {
   ],
 } as const;
 
+/** Open-source tool: 2D image → rigged, animated, Unity-ready 3D asset */
+export const featuredTool = {
+  title: "wam3dgen",
+  subtitle: "2D Image → Rigged, Animated Unity 3D Model",
+  badge: "Open Source · Developer Tool",
+  description:
+    "Turn a single 2D image into a rigged, animated, Unity-ready 3D character or prop—100% locally and for free. Built so anyone with a modest 4 GB laptop GPU can turn concept art into clean, game-ready assets with no subscriptions, no credits, and only commercial-use-friendly open-source tools.",
+  repoUrl: "https://github.com/dioame/wam3dgen",
+  image: "/images/wam3dgen/dark_pendukz_compare.jpg",
+  imageAlt: "2D input image beside the generated textured 3D model of Dark Pendukz",
+  secondaryImage: "/images/wam3dgen/unity_playground.jpg",
+  secondaryImageAlt: "Generated characters rigged and animated inside the Unity playground",
+  highlights: [
+    { label: "Game Mesh", value: "20k faces · 2048 px textures" },
+    { label: "Exports", value: "FBX + GLB, Unity-ready" },
+    { label: "Animations", value: "Idle · Walk · Run · Sprint · Attack" },
+    { label: "Hardware", value: "~2 min on a 4 GB GPU" },
+  ],
+  tags: ["Python", "TripoSR", "Blender", "Unity", "Auto-Rigging", "Local AI"],
+} as const;
+
 export const hobbyProjects = [
   {
     title: "Heroes of Wami",
     desc: "Tactical elemental card battler (WebGL & Android)",
     href: "https://wami-heroes.rendovations.com/",
+  },
+  {
+    title: "wam3dgen",
+    desc: "2D image → rigged, animated Unity 3D model (open source)",
+    href: "https://github.com/dioame/wam3dgen",
   },
   {
     title: "DSWD KORAMBUSAN 2026",
