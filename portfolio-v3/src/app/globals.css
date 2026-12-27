@@ -1,0 +1,387 @@
+@import "tailwindcss";
+
+:root {
+  --sky: #d3e0e3;
+  --ink: #14272e;
+  --muted: #45595f;
+  --accent: #c93f17;
+  --accent-deep: #a83210;
+  /* Current text colours; .night flips them */
+  --fg: var(--ink);
+  --soft: var(--muted);
+  --line: rgb(20 39 46 / 0.2);
+  /* Paper pages and chatbot */
+  --background: #e6edee;
+  --surface: #fafcfb;
+  --primary: #1c5d78;
+  --primary-bright: #2f86a8;
+}
+
+.night,
+html[data-night] .hud,
+html[data-night] .gauge,
+html[data-night] .notes {
+  --fg: #eef5f4;
+  --soft: #a9bfc4;
+  --line: rgb(238 245 244 / 0.2);
+}
+
+@theme inline {
+  --color-fg: var(--fg);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-bright: var(--primary-bright);
+  /* Names used by components carried over from v1 */
+  --color-primary-deep: var(--ink);
+  --color-brass: #ffb27a;
+  --font-sans: var(--font-archivo);
+  --font-heading: var(--font-archivo);
+}
+
+body {
+  background: var(--background);
+  color: var(--ink);
+  font-family: var(--font-archivo), system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+::selection {
+  background: #ffb27a;
+  color: var(--ink);
+}
+
+.focus-ring:focus-visible {
+  outline: 3px solid var(--primary-bright);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -120px;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ---------- The build ---------- */
+.build {
+  position: relative;
+  background: var(--sky);
+  color: var(--fg);
+}
+
+.build main {
+  position: relative;
+  z-index: 10;
+}
+
+html[data-dragging] {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.hud {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 30;
+  display: flex;
+  height: 3.75rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 1.25rem;
+  color: var(--fg);
+}
+
+.hud-bar {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.gauge,
+.scrim,
+.notes {
+  display: none;
+}
+
+.copy h1,
+.copy h2 {
+  outline: none;
+  font-stretch: 112%;
+  font-weight: 680;
+  line-height: 1.06;
+  font-size: clamp(1.75rem, 2.9vw, 2.75rem);
+}
+
+.copy .big {
+  font-size: clamp(2.4rem, 4.6vw, 4.25rem);
+  line-height: 1;
+}
+
+.portrait {
+  box-shadow: 0 0 0 4px #fafcfb, 0 0 0 7px var(--accent), 0 24px 44px -20px rgb(10 25 32 / 0.55);
+}
+
+.app-icon {
+  box-shadow: 0 0 0 1px var(--line), 0 12px 24px -12px rgb(5 15 20 / 0.6);
+}
+
+.still {
+  display: none;
+}
+
+.build[data-mode="still"] .still {
+  position: fixed;
+  right: 0;
+  top: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 75% 50%;
+}
+
+.build[data-mode="still"] {
+  --sky: #0e2029;
+}
+
+.build[data-mode="still"] :is(.stage, .hud, .gauge) {
+  --fg: #eef5f4;
+  --soft: #a9bfc4;
+  --line: rgb(238 245 244 / 0.2);
+}
+
+/* Phones and tablets: the model stays put, cards travel over it. */
+@media (max-width: 1023px) {
+  .stage {
+    padding: 72svh 0.75rem 0;
+  }
+  .stage:first-child {
+    padding-top: 66svh;
+  }
+  .stage:last-child {
+    /* Room to see the finished building once the last card has passed */
+    padding-bottom: 72svh;
+  }
+  .copy {
+    max-width: 38rem;
+    margin-inline: auto;
+    padding: 1.5rem 1.25rem;
+    border-radius: 0.75rem;
+    background: #fafcfb;
+    color: var(--fg);
+    box-shadow: 0 18px 50px -24px rgb(10 25 32 / 0.6);
+  }
+  .night .copy {
+    background: #1b353f;
+  }
+  .hud {
+    background: color-mix(in srgb, var(--sky) 88%, transparent);
+  }
+  .build[data-mode="still"] .copy {
+    background: #1b353f;
+  }
+}
+
+/* Desktop: each stage pins its text while its part of the building goes up. */
+@media (min-width: 1024px) {
+  .stage {
+    height: 235svh;
+    margin-bottom: -100svh;
+    pointer-events: none;
+    color: var(--fg);
+  }
+  .stage:last-child {
+    margin-bottom: 0;
+  }
+  .stage-pin {
+    position: sticky;
+    top: 0;
+    display: flex;
+    height: 100svh;
+    align-items: center;
+    padding: 4.5rem 0 2rem 2.5rem;
+  }
+  .copy {
+    width: clamp(25rem, 35vw, 34rem);
+    max-height: 100%;
+  }
+  .stage:not(:first-child) .copy {
+    opacity: 0;
+  }
+  .stage:not(:first-child) .copy:focus-within {
+    opacity: 1;
+  }
+  /* Keeps the text column clear when the model is large in frame */
+  .scrim {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 4;
+    display: block;
+    width: calc(clamp(25rem, 35vw, 34rem) + 11rem);
+    background: linear-gradient(90deg, var(--sky) calc(100% - 8rem), transparent);
+    pointer-events: none;
+  }
+  .hud-bar {
+    display: none;
+  }
+  .hud {
+    padding: 0 2.5rem;
+    transition: color 200ms;
+  }
+  .gauge {
+    position: fixed;
+    right: 1.25rem;
+    top: 50%;
+    z-index: 20;
+    display: block;
+    translate: 0 -50%;
+    color: var(--fg);
+  }
+  /* The gauge reads bottom to top, like the levels of a building. */
+  .gauge ol {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .tick {
+    position: relative;
+    display: flex;
+    height: 2rem;
+    width: 2.5rem;
+    align-items: center;
+    justify-content: flex-end;
+    border-radius: 4px;
+  }
+  .tick::after {
+    content: "";
+    height: 2px;
+    width: 14px;
+    background: currentColor;
+    opacity: 0.4;
+    transition: width 200ms, opacity 200ms;
+  }
+  .tick[data-done]::after {
+    opacity: 1;
+  }
+  .tick[data-on]::after {
+    width: 28px;
+    height: 4px;
+    opacity: 1;
+    background: var(--accent);
+  }
+  .tick span {
+    position: absolute;
+    right: 100%;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 0.875rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 150ms;
+  }
+  .tick:hover span,
+  .tick:focus-visible span {
+    opacity: 1;
+  }
+  .notes {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    display: block;
+    overflow: hidden;
+    pointer-events: none;
+    color: var(--fg);
+  }
+  .note {
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+  }
+  .note::before {
+    content: "";
+    position: absolute;
+    left: -4px;
+    top: -4px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 2px var(--sky);
+  }
+  .note i {
+    position: absolute;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.55;
+    transform-origin: 0 50%;
+  }
+  .note span {
+    position: absolute;
+    padding: 0.1rem 0.5rem;
+    border-radius: 4px;
+    background: var(--sky);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 760px) {
+  .copy {
+    font-size: 0.9375rem;
+  }
+  .copy p {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+}
+
+/* The chat button must not sit on the gauge or cover text while reading. */
+@media print {
+  .chat-root,
+  .skip-link {
+    display: none !important;
+  }
+  html,
+  body {
+    background: #fff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

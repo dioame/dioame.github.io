@@ -1,5 +1,5 @@
 ---
-description: When user says deploy-app, build Next.js portfolio and copy static export to repo root
+description: When user says deploy-app, build the Next.js portfolio (portfolio-v3) and copy static export to repo root
 alwaysApply: true
 ---
 
@@ -9,32 +9,22 @@ When the user says **deploy-app** (or clearly asks to deploy the portfolio app t
 
 ## Steps (run in order)
 
-1. Build the Next.js portfolio static export:
+1. Build and copy the static export to the repository root:
 
 ```powershell
-cd portfolio
-npm run build
+cd portfolio-v3
+npm run deploy
 ```
 
-2. Ensure Jekyll ignores `_next` on GitHub Pages:
+This runs `next build`, then `scripts/deploy.mjs`, which writes `.nojekyll` and copies `portfolio-v3/out/` over the repo root. It replaces `index.html`, `resume.html`, `cover-letter.html` and adds to `_next/`.
 
-```powershell
-New-Item -ItemType File -Path "out\.nojekyll" -Force | Out-Null
-```
+2. Verify at repo root: `index.html`, `_next/`, `.nojekyll`, `resume.html` and `cover-letter.html` exist.
 
-3. Copy everything from `portfolio/out/` into the **repository root** (parent of `portfolio/`):
-
-```powershell
-Copy-Item -Path "out\*" -Destination ".." -Recurse -Force
-```
-
-4. Verify at repo root: `index.html`, `_next/`, `.nojekyll`, and `resume.html` (or `resume/`) exist.
-
-5. Briefly report success and remind that **commit + push** is still required for GitHub Pages to update — do **not** commit unless the user asks.
+3. Briefly report success and remind that **commit + push** is still required for GitHub Pages to update. Do **not** commit unless the user asks.
 
 ## Notes
 
-- Working directory for build/copy commands: `portfolio/`.
-- Destination: repo root `dioame.github.io/` (not inside `portfolio/`).
-- Do not delete unrelated root folders (`flowers/`, `original/`, `portfolio/`, `.cursor/`).
+- `portfolio/` (v1) and `portfolio-v2/` are earlier versions, kept for reference and rollback. Do not deploy from them unless asked.
+- Destination: repo root `dioame.github.io/` (not inside `portfolio-v3/`).
+- Do not delete unrelated root folders (`flowers/`, `original/`, `portfolio/`, `portfolio-v2/`, `portfolio-v3/`, `.cursor/`).
 - If build fails, stop and fix before copying.
